@@ -1,0 +1,56 @@
+[project]
+name = "datacheck"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "EnterDevelope", email = "socc2369@naver.com" }
+]
+dependencies = [
+    "streamlit>=1.52.2",
+    "langchain>=1.2.0",
+    "langchain-openai>=1.1.6",
+    "openai>=2.14.0",
+    "pandas>=2.3.3",
+    "tabulate>=0.9.0",
+    "matplotlib>=3.10.8",
+    "seaborn>=0.13.2",
+    "koreanize-matplotlib>=0.1.1",
+    "google-auth>=2.15.0,<2.42.0",
+    "google-auth-oauthlib>=1.2.3",
+    "python-dotenv>=1.2.1",
+    "pydantic>=2.12.5",
+    "tenacity>=9.1.2",
+    "watchdog>=6.0.0",
+    "pydantic-settings>=2.12.0",
+    "langchain-experimental>=0.4.1",
+    "humanize>=4.15.0",
+]
+readme = "README.md"
+requires-python = ">= 3.8"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.rye]
+managed = true
+dev-dependencies = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.10",
+    "mypy>=1.19.1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.mypy]
+python_version = "3.13"
+ignore_missing_imports = true
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datacheck"]
